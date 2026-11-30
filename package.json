@@ -1,0 +1,31 @@
+{
+  "name": "tuany-coloracao-pessoal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server/index.js",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "build": "node scripts/build.js",
+    "lint": "eslint .",
+    "typecheck": "tsc -p jsconfig.json",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "playwright test",
+    "audit": "node scripts/audit.js",
+    "screenshots": "node scripts/screenshots.js",
+    "test:mobile": "node scripts/mobile-smoke.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.4",
+    "chrome-launcher": "^1.2.3",
+    "eslint": "^10.16.0",
+    "lighthouse": "^13.6.0",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2"
+  }
+}

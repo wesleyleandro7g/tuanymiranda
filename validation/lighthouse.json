@@ -1,0 +1,28 @@
+{
+  "mobile": {
+    "scores": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 2030.393,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 150
+    }
+  },
+  "desktop": {
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 424.493,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 0
+    }
+  }
+}
