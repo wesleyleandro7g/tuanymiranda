@@ -13,7 +13,7 @@ test.beforeAll(async () => {
     ENABLE_META: 'true', META_PIXEL_ID: '1234567', GA4_ID: 'G-SIMULACAO',
   }));
   await new Promise(resolve => app.listen(0, '127.0.0.1', resolve));
-  url = 'http://127.0.0.1:' + app.address().port + '/coloracao-pessoal';
+  url = 'http://127.0.0.1:' + app.address().port + '/';
 });
 
 test.afterAll(() => new Promise(resolve => app.close(resolve)));

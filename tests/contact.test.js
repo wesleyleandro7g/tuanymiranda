@@ -3,16 +3,26 @@ import { test } from 'node:test';
 import { createApp } from '../server/app.js';
 import { loadConfig } from '../server/config.js';
 
-test('publica o contato nos dois CTAs e retira a rota de cadastro', async t => {
+test('publica a página na raiz e redireciona os endereços antigos', async t => {
   const app = createApp(loadConfig({}));
   await new Promise(resolve => app.listen(0, '127.0.0.1', resolve));
   t.after(() => new Promise(resolve => app.close(resolve)));
   const base = 'http://127.0.0.1:' + app.address().port;
-  const page = await fetch(base + '/coloracao-pessoal');
+  const page = await fetch(base + '/', { redirect: 'manual' });
   assert.equal(page.status, 200);
   const html = await page.text();
+  assert.ok(html.includes(`<link rel="canonical" href="${base}/">`));
+  assert.ok(html.includes(`<meta property="og:url" content="${base}/">`));
   assert.equal([...html.matchAll(/href="https:\/\/wa\.me\/5538998739798"/g)].length, 2);
   assert.doesNotMatch(html, /<form\b|lead-form|form_token/);
+  for (const path of ['/coloracao-pessoal', '/coloracao-pessoal/']) {
+    const legacy = await fetch(base + path + '?utm_source=instagram', { redirect: 'manual' });
+    assert.equal(legacy.status, 301);
+    assert.equal(legacy.headers.get('location'), '/?utm_source=instagram');
+  }
+  const privacy = await fetch(base + '/privacidade');
+  assert.equal(privacy.status, 200);
+  assert.ok((await privacy.text()).includes('<a href="/">Voltar para Coloração Pessoal</a>'));
   const obsolete = await fetch(base + '/api/leads', { method: 'POST' });
   assert.equal(obsolete.status, 404);
 });

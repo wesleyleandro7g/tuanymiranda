@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { extname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { loadConfig, slug } from './config.js';
+import { landingPath, loadConfig } from './config.js';
 import { landingPage, privacyPage } from './pages.js';
 
 /** @typedef {import('node:http').IncomingMessage} Request */
@@ -16,6 +16,7 @@ const types = {
 };
 const htmlType = 'text/html; charset=utf-8';
 const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
+const legacyLandingPaths = ['/coloracao-pessoal', '/coloracao-pessoal/'];
 
 /** @param {Request} request @param {Response} response @param {number} status @param {string} type @param {string | Buffer} data @param {string} [cache] @param {Buffer} [gzip] */
 function respond(request, response, status, type, data, cache = 'no-store', gzip) {
@@ -77,12 +78,12 @@ export function createApp(config = loadConfig()) {
       'script-src ' + scripts + "; connect-src 'self' " + trackingHosts + "; img-src 'self' " + trackingHosts + ';');
     if (config.production) response.setHeader('Strict-Transport-Security', 'max-age=31536000');
 
-    if (readable && path === '/') {
-      response.writeHead(302, { Location: slug + url.search, 'Cache-Control': 'no-store' });
+    if (readable && legacyLandingPaths.includes(path)) {
+      response.writeHead(301, { Location: landingPath + url.search, 'Cache-Control': 'no-store' });
       response.end();
       return;
     }
-    if (readable && [slug, slug + '/', '/privacidade'].includes(path)) {
+    if (readable && [landingPath, '/privacidade'].includes(path)) {
       const html = path === '/privacidade' ? privacyPage(config, origin) : landingPage(config, origin);
       respond(request, response, 200, htmlType, html, 'no-store', gzipSync(html));
       return;

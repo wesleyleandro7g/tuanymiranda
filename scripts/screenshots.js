@@ -1,7 +1,7 @@
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
-const target = process.env.SCREENSHOT_URL || 'http://127.0.0.1:3000/coloracao-pessoal';
+const target = process.env.SCREENSHOT_URL || 'http://127.0.0.1:3000/';
 const sizes = [[375, 812], [390, 844], [430, 932], [768, 1024], [1440, 900], [1920, 1080]];
 const output = 'validation/screenshots';
 await mkdir(output, { recursive: true });

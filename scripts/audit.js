@@ -3,7 +3,7 @@ import { launch } from 'chrome-launcher';
 import lighthouse from 'lighthouse';
 import desktop from 'lighthouse/core/config/desktop-config.js';
 
-const url = process.env.AUDIT_URL || 'http://127.0.0.1:3000/coloracao-pessoal';
+const url = process.env.AUDIT_URL || 'http://127.0.0.1:3000/';
 const chrome = await launch({
   chromePath: process.env.CHROME_PATH,
   chromeFlags: ['--headless', '--disable-dev-shm-usage'],

@@ -18,7 +18,7 @@ try {
     const page = await browser.newPage({ ...device });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    const result = await page.goto('http://127.0.0.1:' + app.address().port + '/coloracao-pessoal');
+    const result = await page.goto('http://127.0.0.1:' + app.address().port + '/');
     assert.equal(result?.status(), 200);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), device.viewport.width);
     const target = 'https://wa.me/5538998739798';

@@ -12,7 +12,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Acesse [a página da campanha](http://127.0.0.1:3000/coloracao-pessoal). A rota `/` redireciona para a campanha preservando os parâmetros do link. A política de privacidade interna fica em `/privacidade`.
+Acesse [a página da campanha](http://127.0.0.1:3000/). Links antigos em `/coloracao-pessoal` redirecionam para `/` preservando os parâmetros do link. A política de privacidade interna fica em `/privacidade`.
 
 ```sh
 npm test

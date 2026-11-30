@@ -1,4 +1,4 @@
-import { messages, slug } from './config.js';
+import { landingPath, messages } from './config.js';
 
 /** @typedef {ReturnType<typeof import('./config.js').loadConfig>} Config */
 
@@ -33,7 +33,7 @@ const benefits = /** @type {const} */ ([
 /** @param {Config} config @param {string} origin @param {string} body @param {boolean} [privacy] */
 function layout(config, origin, body, privacy = false) {
   const pageTitle = privacy ? 'Política de Privacidade | ' + config.brandName : messages.title;
-  const canonical = escape(origin + (privacy ? '/privacidade' : slug));
+  const canonical = escape(origin + (privacy ? '/privacidade' : landingPath));
   return `<!doctype html>
 <html lang="${config.locale}">
 <head>
@@ -201,7 +201,7 @@ export function landingPage(config, origin) {
 /** @param {Config} config @param {string} origin */
 export function privacyPage(config, origin) {
   return layout(config, origin, `<main class="policy section container" id="conteudo">
-    <a href="${slug}">Voltar para Coloração Pessoal</a>
+    <a href="${landingPath}">Voltar para Coloração Pessoal</a>
     <h1>Política de Privacidade</h1>
     <p>Versão ${escape(config.privacyVersion)} · ${config.brandName}</p>
     <h2>Dados coletados e finalidade</h2>

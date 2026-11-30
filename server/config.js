@@ -1,6 +1,6 @@
 import { normalizePhone } from './phone.js';
 
-export const slug = '/coloracao-pessoal';
+export const landingPath = '/';
 
 const variants = {
   default: 'Descubra as cores que <em>realçam a sua beleza.</em>',
