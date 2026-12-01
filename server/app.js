@@ -39,7 +39,7 @@ function loadAsset(/** @type {string} */ filename) {
 }
 
 /** @param {ReturnType<typeof loadConfig>} [config] */
-export function createApp(config = loadConfig()) {
+export function createRequestHandler(config = loadConfig()) {
   const staticFiles = new Map(
     readdirSync(publicDir, { recursive: true, withFileTypes: true })
       .filter(entry => entry.isFile())
@@ -101,7 +101,8 @@ export function createApp(config = loadConfig()) {
     respond(request, response, 404, plainText, 'Página não encontrada.');
   }
 
-  return createServer({ requestTimeout: 15_000, headersTimeout: 10_000 }, (request, response) => {
+  /** @type {import('node:http').RequestListener} */
+  const requestListener = (request, response) => {
     try {
       handle(request, response);
     } catch {
@@ -109,5 +110,14 @@ export function createApp(config = loadConfig()) {
       if (!response.headersSent) respond(request, response, 500, plainText, 'Não conseguimos carregar a página.');
       else response.end();
     }
-  });
+  };
+  return requestListener;
+}
+
+/** @param {ReturnType<typeof loadConfig>} [config] */
+export function createApp(config = loadConfig()) {
+  return createServer(
+    { requestTimeout: 15_000, headersTimeout: 10_000 },
+    createRequestHandler(config),
+  );
 }

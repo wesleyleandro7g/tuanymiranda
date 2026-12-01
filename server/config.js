@@ -39,9 +39,11 @@ function integer(input, fallback, min, max) {
 /** @param {NodeJS.ProcessEnv} [env] */
 export function loadConfig(env = process.env) {
   const production = env.NODE_ENV === 'production';
-  const siteOrigin = env.SITE_URL ? new URL(httpsUrl(env.SITE_URL)).origin : '';
+  const vercelHost = env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_URL;
+  const siteUrl = httpsUrl(env.SITE_URL || (vercelHost ? 'https://' + vercelHost : ''));
+  const siteOrigin = siteUrl ? new URL(siteUrl).origin : '';
   const privacyContact = httpsUrl(env.PRIVACY_CONTACT_URL);
-  if (production && (!siteOrigin || !privacyContact)) {
+  if (production && (!siteOrigin || (!privacyContact && !vercelHost))) {
     throw new Error('Em produção, configure SITE_URL e PRIVACY_CONTACT_URL.');
   }
   const contact = normalizePhone(env.CONTACT_WHATSAPP || campaign.contact);

@@ -28,6 +28,12 @@ Para exercitar o perfil iPhone no WebKit, instale com `npx playwright install we
 
 ## Publicação
 
+### Vercel
+
+Importe este repositório na Vercel com a raiz do projeto no diretório que contém `vercel.json`. A configuração publica os arquivos de `public/` e encaminha as páginas para a função Node. Mantenha a exposição automática das variáveis de sistema da Vercel ativa para usar o domínio de produção como URL canônica. Configure `SITE_URL` para escolher uma origem HTTPS específica e `PRIVACY_CONTACT_URL` para usar outro canal de privacidade. O contato padrão na Vercel é o Instagram da Tuany.
+
+### Servidor Node
+
 1. Execute `npm run build` e publique o conteúdo de `dist/`. Inicie com `npm start` no diretório publicado. O runtime usa apenas módulos do Node.
 2. Configure `NODE_ENV=production`, `SITE_URL` com a origem HTTPS definitiva e `PRIVACY_CONTACT_URL` com o canal oficial de privacidade. Termine o TLS na hospedagem ou no proxy.
 3. Revise a política interna ou configure `PRIVACY_POLICY_URL` para usar a política oficial externa. Valide a abertura do destino em um dispositivo com o aplicativo WhatsApp.

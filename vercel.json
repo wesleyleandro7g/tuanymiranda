@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/site.js": {
+      "includeFiles": "public/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/site" },
+    { "source": "/privacidade", "destination": "/api/site" },
+    { "source": "/robots.txt", "destination": "/api/site" },
+    { "source": "/coloracao-pessoal", "destination": "/api/site" },
+    { "source": "/coloracao-pessoal/", "destination": "/api/site" }
+  ]
+}

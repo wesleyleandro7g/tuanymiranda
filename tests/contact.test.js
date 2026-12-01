@@ -37,3 +37,22 @@ test('normaliza um destino configurado e valida a configuração de produção',
   });
   assert.equal(prod.siteOrigin, 'https://coloracao.example');
 });
+
+test('usa o domínio de produção da Vercel e o contato padrão quando não há configuração explícita', () => {
+  const env = {
+    NODE_ENV: 'production',
+    VERCEL_PROJECT_PRODUCTION_URL: 'coloracao.example',
+    VERCEL_URL: 'coloracao-preview.vercel.app',
+  };
+  const config = loadConfig(env);
+  assert.equal(config.siteOrigin, 'https://coloracao.example');
+  assert.equal(config.privacyContact, config.instagramUrl);
+
+  const custom = loadConfig({
+    ...env,
+    SITE_URL: 'https://campanha.example',
+    PRIVACY_CONTACT_URL: 'https://campanha.example/contato',
+  });
+  assert.equal(custom.siteOrigin, 'https://campanha.example');
+  assert.equal(custom.privacyContact, 'https://campanha.example/contato');
+});
